@@ -1,16 +1,14 @@
-// App.jsx — the router config.
-// ────────────────────────────────────────────────────────────
-// TASK 2: three routes below are meant to be private, but right now they
-// render for ANYONE. Wrap each protected element in <PrivateRoute> once you
-// have built it, e.g.:
-//     <Route path="/dashboard" element={
-//       <PrivateRoute><DashboardPage /></PrivateRoute>
-//     } />
-// Leave "/", "/login" and "/threads" public.
-// ────────────────────────────────────────────────────────────
+
+// Import Routes and Route from React Router
 import { Routes, Route } from "react-router-dom";
+
+// Import the navigation bar component
 import NavBar from "./components/NavBar.jsx";
+
+// Import PrivateRoute to protect pages that require authentication
 import PrivateRoute from "./components/PrivateRoute.jsx";
+
+// Import all page components
 import HomePage from "./pages/HomePage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import ThreadsPage from "./pages/ThreadsPage.jsx";
@@ -18,21 +16,64 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
 import NewThreadPage from "./pages/NewThreadPage.jsx";
 
+// Main App component
 export default function App() {
   return (
     <div className="wrap">
+
+      {/* Application heading */}
       <h1>Threadbase</h1>
+
+      {/* Navigation bar */}
       <NavBar />
+
+      {/* Define all application routes */}
       <Routes>
-        {/* public */}
+
+        {/* PUBLIC ROUTES - Anyone can access these */}
+
+        {/* Home page */}
         <Route path="/" element={<HomePage />} />
+
+        {/* Login page */}
         <Route path="/login" element={<LoginPage />} />
+
+        {/* Threads page */}
         <Route path="/threads" element={<ThreadsPage />} />
 
-        {/* TODO (task 2): protect these three with <PrivateRoute> */}
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/threads/new" element={<NewThreadPage />} />
+
+        {/* PRIVATE ROUTES - Only logged-in users can access these */}
+
+        {/* Dashboard page */}
+        <Route
+          path="/dashboard"
+          element={
+            <PrivateRoute>
+              <DashboardPage />
+            </PrivateRoute>
+          }
+        />
+
+        {/* Profile page */}
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <ProfilePage />
+            </PrivateRoute>
+          }
+        />
+
+        {/* Create new thread page */}
+        <Route
+          path="/threads/new"
+          element={
+            <PrivateRoute>
+              <NewThreadPage />
+            </PrivateRoute>
+          }
+        />
+
       </Routes>
     </div>
   );

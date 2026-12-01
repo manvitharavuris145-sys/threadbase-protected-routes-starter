@@ -1,16 +1,21 @@
-// components/RoleGate.jsx
-// ────────────────────────────────────────────────────────────
-// TASK 3: render children ONLY when the logged-in user's role matches.
-//   - read the user:  const { user } = useAuth();
-//   - if user?.role !== requiredRole, return null (hide the control — do NOT redirect)
-//   - otherwise return children
-//
-// It is already used in DashboardPage.jsx to wrap an admin-only section.
-// Right now it shows that section to everyone — fix that here.
-// ────────────────────────────────────────────────────────────
+
+// Import useAuth to access the logged-in user's details
 import { useAuth } from "../auth/AuthContext.jsx";
 
+// RoleGate controls which users can see specific UI sections
 export default function RoleGate({ requiredRole, children }) {
-  // TODO: replace this passthrough with a real role check.
+
+  // Get the currently logged-in user
+  const { user } = useAuth();
+
+  // Check whether the user's role matches the required role
+  if (user?.role !== requiredRole) {
+
+    // If the role does not match, hide the section
+    // Return null instead of redirecting the user
+    return null;
+  }
+
+  // If the role matches, render the protected content
   return children;
 }
